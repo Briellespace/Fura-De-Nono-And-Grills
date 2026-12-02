@@ -512,3 +512,133 @@ footer > small { display: block; width: 100%; }
     transition: none;
   }
 }
+
+
+/* Mobile-first motion pass: animated product reel and lively interactions. */
+.hero-product-reel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #fff8ec 0 42%, #ead3ae 72%, #d8b17b 100%);
+  border: 8px solid #f7e8d0;
+  box-shadow: 0 22px 55px #55351c24, inset 0 0 0 1px #cda46f;
+}
+.hero-product-reel .hero-product-slide {
+  position: absolute;
+  inset: 7%;
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  border-radius: 0;
+  opacity: 0;
+  transform: translateY(18px) scale(.92) rotate(-4deg);
+  animation: fndg-reel-show 12s ease-in-out infinite;
+  filter: drop-shadow(0 15px 12px #3c24112b);
+}
+.hero-product-reel .slide-35 { animation-delay: 0s; }
+.hero-product-reel .slide-75 { animation-delay: -4s; }
+.hero-product-reel .slide-mug { animation-delay: -8s; }
+@keyframes fndg-reel-show {
+  0%, 3% { opacity: 0; transform: translateY(18px) scale(.92) rotate(-4deg); }
+  8%, 27% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+  33%, 100% { opacity: 0; transform: translateY(-14px) scale(1.035) rotate(3deg); }
+}
+.reel-caption {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 15%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 80%;
+  padding: 9px 14px;
+  border-radius: 30px;
+  color: #fff8ec;
+  background: rgba(36,21,14,.84);
+  font: 700 10px "DM Sans", sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fndg-caption-show 12s ease-in-out infinite;
+}
+.caption-35 { animation-delay: 0s; }
+.caption-75 { animation-delay: -4s; }
+.caption-mug { animation-delay: -8s; }
+@keyframes fndg-caption-show {
+  0%, 5%, 30%, 100% { opacity: 0; }
+  9%, 25% { opacity: 1; }
+}
+.ticker { overflow: hidden; justify-content: flex-start; }
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: fndg-ticker-run 28s linear infinite;
+}
+.ticker-set {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: clamp(22px, 4vw, 58px);
+  padding: 0 clamp(22px, 4vw, 58px);
+}
+@keyframes fndg-ticker-run {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.btn, .header-order, .add-btn, .filter, .cart-fab {
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, background-color .22s ease, color .22s ease;
+}
+.btn:hover, .header-order:hover, .add-btn:hover, .filter:hover, .cart-fab:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px #3c241124;
+}
+.btn:active, .header-order:active, .add-btn:active, .filter:active, .cart-fab:active {
+  transform: scale(.96);
+}
+.hero-actions .primary, .order-side .light {
+  animation: fndg-button-breathe 3.6s ease-in-out infinite;
+}
+@keyframes fndg-button-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 #d8752e00; }
+  50% { box-shadow: 0 0 0 7px #d8752e18; }
+}
+.menu-card { animation: fndg-card-arrive .7s both; }
+.menu-card:nth-child(3n+2) { animation-delay: .08s; }
+.menu-card:nth-child(3n+3) { animation-delay: .16s; }
+@keyframes fndg-card-arrive {
+  from { opacity: .45; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-copy .eyebrow, .hero-copy h1, .hero-copy .hero-intro, .hero-copy .hero-actions {
+  animation: fndg-copy-arrive .75s both;
+}
+.hero-copy h1 { animation-delay: .08s; }
+.hero-copy .hero-intro { animation-delay: .16s; }
+.hero-copy .hero-actions { animation-delay: .24s; }
+@keyframes fndg-copy-arrive {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media(max-width:800px) {
+  .hero-product-reel { width: min(310px, 76%); }
+  .hero-product-reel .hero-product-slide { inset: 5%; width: 90%; height: 90%; }
+  .reel-caption { bottom: 12%; font-size: 9px; }
+  .ticker { padding: 15px 0; }
+  .ticker-set { gap: 22px; }
+}
+@media(max-width:430px) {
+  .hero-product-reel { width: 73%; }
+  .hero-product-reel .hero-product-slide { inset: 4%; width: 92%; height: 92%; }
+  .reel-caption { bottom: 11%; padding: 7px 11px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-product-reel .hero-product-slide, .reel-caption, .ticker-track,
+  .hero-actions .primary, .order-side .light, .menu-card,
+  .hero-copy .eyebrow, .hero-copy h1, .hero-copy .hero-intro, .hero-copy .hero-actions {
+    animation: none !important;
+  }
+  .hero-product-reel .slide-35, .caption-35 { opacity: 1; }
+  .hero-product-reel .slide-75, .hero-product-reel .slide-mug,
+  .caption-75, .caption-mug { opacity: 0; }
+}
