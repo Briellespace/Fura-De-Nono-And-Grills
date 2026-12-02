@@ -456,3 +456,59 @@ footer > small { display: block; width: 100%; }
   .founder-preview-copy { text-align: center; margin-inline: auto; }
   .founder-preview-copy > p:not(.eyebrow) { margin-inline: auto; }
 }
+
+
+/* Subtle motion only: preserve the approved layout, logo, product photography and controls. */
+@keyframes fndg-hero-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(5deg); }
+  50% { transform: translate3d(0, -9px, 0) rotate(5deg); }
+}
+@keyframes fndg-orbit-drift {
+  from { transform: rotate(-20deg); }
+  to { transform: rotate(340deg); }
+}
+@keyframes fndg-orbit-drift-two {
+  from { transform: rotate(35deg); }
+  to { transform: rotate(-325deg); }
+}
+@keyframes fndg-tag-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.hero-photo {
+  animation: fndg-hero-float 6s ease-in-out infinite;
+}
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.hero-orbit:not(.orbit-two) {
+  animation: fndg-orbit-drift 48s linear infinite;
+}
+.hero-orbit.orbit-two {
+  animation: fndg-orbit-drift-two 58s linear infinite;
+}
+.floating-tag {
+  animation: fndg-tag-bob 4.5s ease-in-out infinite;
+}
+/* Give existing grill photographs a restrained sense of depth on hover. */
+.food-art.grills img {
+  transition: transform .7s ease;
+}
+.menu-card:hover .food-art.grills img {
+  transform: scale(1.035);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo,
+  .hero-orbit:not(.orbit-two),
+  .hero-orbit.orbit-two,
+  .floating-tag {
+    animation: none !important;
+  }
+  .food-art.grills img {
+    transition: none;
+  }
+}
