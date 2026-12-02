@@ -940,10 +940,43 @@ footer > small { display: block; width: 100%; }
   .pour-bottle { left: 5%; width: 43%; }
   .pour-cup { width: 56%; }
 }
-@media(prefers-reduced-motion:reduce) {
-  .pour-bottle, .pour-stream, .pour-stream i, .pour-stream b, .pour-cup {
-    animation: none !important;
-  }
-  .pour-bottle { transform: rotate(15deg); }
-  .pour-stream, .pour-stream i { opacity: 1; transform: scaleY(1); }
+/* The pour is an intentional interactive product feature. Its playback is controlled by the replay button. */
+
+
+/* Explicit playback state and tap-to-replay control for the signature pour. */
+.signature-pour-stage .pour-bottle,
+.signature-pour-stage .pour-stream,
+.signature-pour-stage .pour-stream i,
+.signature-pour-stage .pour-stream b,
+.signature-pour-stage .pour-cup {
+  animation-play-state: paused;
 }
+.signature-pour-stage.is-playing .pour-bottle,
+.signature-pour-stage.is-playing .pour-stream,
+.signature-pour-stage.is-playing .pour-stream i,
+.signature-pour-stage.is-playing .pour-stream b,
+.signature-pour-stage.is-playing .pour-cup {
+  animation-play-state: running;
+}
+.pour-replay {
+  position: absolute;
+  z-index: 6;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255,245,225,.75);
+  border-radius: 30px;
+  padding: 8px 11px;
+  color: #2b1a11;
+  background: #fff5e5;
+  box-shadow: 0 4px 14px rgba(0,0,0,.24);
+  font: 700 9px "DM Sans", sans-serif;
+  letter-spacing: .06em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pour-replay span { font-size: 15px; line-height: 1; }
+.pour-replay:active { transform: scale(.95); }
+.pour-replay:focus-visible { outline: 3px solid #e7ad4c; outline-offset: 3px; }
