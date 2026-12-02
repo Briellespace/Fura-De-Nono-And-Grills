@@ -252,3 +252,49 @@ if (signaturePour) {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 renderCart();
+
+
+/* Swipeable signature product carousel */
+(() => {
+  const reel = document.querySelector(".hero-product-reel");
+  if (!reel) return;
+  const track = reel.querySelector(".hero-product-track");
+  const slides = [...reel.querySelectorAll(".hero-product-slide")];
+  const dots = [...reel.querySelectorAll(".hero-reel-dots button")];
+  const previous = reel.querySelector(".hero-reel-prev");
+  const next = reel.querySelector(".hero-reel-next");
+  let active = 0;
+  let startX = 0;
+  let deltaX = 0;
+  let dragging = false;
+
+  const show = (index) => {
+    active = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(-${active * 100}%)`;
+    dots.forEach((dot, i) => dot.setAttribute("aria-current", i === active ? "true" : "false"));
+  };
+  previous?.addEventListener("click", () => show(active - 1));
+  next?.addEventListener("click", () => show(active + 1));
+  dots.forEach((dot, i) => dot.addEventListener("click", () => show(i)));
+
+  reel.addEventListener("pointerdown", (event) => {
+    if (event.target.closest("button")) return;
+    startX = event.clientX;
+    deltaX = 0;
+    dragging = true;
+  });
+  reel.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    deltaX = event.clientX - startX;
+  });
+  const finishSwipe = () => {
+    if (!dragging) return;
+    dragging = false;
+    if (Math.abs(deltaX) > 35) show(active + (deltaX < 0 ? 1 : -1));
+    deltaX = 0;
+  };
+  reel.addEventListener("pointerup", finishSwipe);
+  reel.addEventListener("pointercancel", finishSwipe);
+  reel.addEventListener("lostpointercapture", finishSwipe);
+  show(0);
+})();
