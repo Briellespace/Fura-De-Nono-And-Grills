@@ -749,3 +749,54 @@ footer > small { display: block; width: 100%; }
 @media(prefers-reduced-motion:reduce) {
   .motion-video-card { transition: none; }
 }
+
+
+/* Make the signature wooden bottle the unmistakable hero of the creamy-pour feature. */
+.motion-milk-stage { isolation: isolate; background: #28180f; }
+.motion-milk-stage > video { position: absolute; inset: 0; z-index: 0; opacity: .72; }
+.motion-milk-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(31,18,10,.18), rgba(31,18,10,.04) 58%, rgba(31,18,10,.25));
+  pointer-events: none;
+}
+.motion-milk-product {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: -2px;
+  transform: translateX(-50%);
+  width: min(61%, 220px);
+  height: 88%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.motion-milk-product img {
+  display: block;
+  width: 100%;
+  height: calc(100% - 22px);
+  object-fit: contain;
+  filter: drop-shadow(0 12px 15px rgba(0,0,0,.45));
+}
+.motion-milk-product span {
+  display: block;
+  max-width: 100%;
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: rgba(36,21,14,.9);
+  color: #fff1d9;
+  font: 700 8px "DM Sans", sans-serif;
+  letter-spacing: .1em;
+  text-align: center;
+  white-space: nowrap;
+}
+.motion-milk-stage .motion-video-kicker { z-index: 3; }
+.motion-milk-stage .motion-video-play { z-index: 3; }
+@media(max-width:800px) {
+  .motion-milk-product { width: min(64%, 215px); height: 89%; }
+}
