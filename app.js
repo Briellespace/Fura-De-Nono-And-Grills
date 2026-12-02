@@ -217,5 +217,23 @@ document.getElementById("whatsappOrder").addEventListener("click", () => {
   window.open(whatsappLink(message), "_blank", "noopener");
 });
 
+
+/* Real video panels: keep muted inline playback friendly on phones.
+   If a remote stock file is unavailable, retain its branded poster instead. */
+document.querySelectorAll(".site-stock-video").forEach((video) => {
+  video.addEventListener("error", () => {
+    video.classList.add("video-source-unavailable");
+    video.removeAttribute("autoplay");
+    video.removeAttribute("loop");
+    video.controls = false;
+  }, { once: true });
+  const attempt = video.play();
+  if (attempt && typeof attempt.catch === "function") {
+    attempt.catch(() => {
+      video.setAttribute("controls", "controls");
+    });
+  }
+});
+
 document.getElementById("year").textContent = new Date().getFullYear();
 renderCart();
