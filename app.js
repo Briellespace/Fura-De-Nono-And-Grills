@@ -242,9 +242,11 @@ if (signaturePour) {
   signaturePour.classList.add("is-playing");
   replayPour?.addEventListener("click", () => {
     signaturePour.classList.remove("is-playing");
-    // Force a style/layout refresh so the CSS keyframes restart from frame zero.
+    signaturePour.classList.remove("pour-restart");
+    // Restart every product-animation layer from its first frame.
     void signaturePour.offsetWidth;
-    signaturePour.classList.add("is-playing");
+    signaturePour.classList.add("is-playing","pour-restart");
+    window.setTimeout(() => signaturePour.classList.remove("pour-restart"), 80);
   });
 }
 
