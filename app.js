@@ -235,5 +235,18 @@ document.querySelectorAll(".site-stock-video").forEach((video) => {
   }
 });
 
+/* Signature creamy pour: autoplay the CSS scene and let visitors replay it by tapping. */
+const signaturePour = document.querySelector(".signature-pour-stage");
+if (signaturePour) {
+  const replayPour = signaturePour.querySelector(".pour-replay");
+  signaturePour.classList.add("is-playing");
+  replayPour?.addEventListener("click", () => {
+    signaturePour.classList.remove("is-playing");
+    // Force a style/layout refresh so the CSS keyframes restart from frame zero.
+    void signaturePour.offsetWidth;
+    signaturePour.classList.add("is-playing");
+  });
+}
+
 document.getElementById("year").textContent = new Date().getFullYear();
 renderCart();
